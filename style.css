@@ -1,0 +1,179 @@
+
+/* DAILY WALK WITH GOD */
+/* THE POLICE PREACHER */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #263238;
+    line-height: 1.7;
+}
+
+/* HEADER */
+header {
+    background: #008751;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    border-bottom: 5px solid #f5c542;
+}
+
+header h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 15px;
+}
+
+/* NAVIGATION */
+nav {
+    background: #173b70;
+    padding: 17px 5px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f5c542;
+}
+
+/* HERO */
+.hero {
+    background: #f5c542;
+    color: #173b70;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #173b70;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #008751;
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+section h2 {
+    color: #008751;
+    margin-bottom: 22px;
+    font-size: 27px;
+}
+
+/* BIBLE VERSE */
+.verse {
+    background: #173b70;
+    color: white;
+}
+
+.verse h2,
+.verse h3 {
+    color: #f5c542;
+}
+
+.verse p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+}
+
+/* MESSAGE CARDS */
+.message-card {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 550px;
+    border-radius: 12px;
+    border-top: 5px solid #008751;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.message-card h3 {
+    color: #173b70;
+    margin-bottom: 12px;
+}
+
+.message-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #008751;
+    font-weight: bold;
+}
+
+.message-card img,
+.message-card video {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #008751;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 5px solid #f5c542;
+}
+
+/* MOBILE DESIGN */
+@media (max-width: 600px) {
+    header h2 {
+        font-size: 21px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    section {
+        padding: 40px 15px;
+    }
+}

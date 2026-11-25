@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Daily Walk With God</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f2;
+      color: #20352a;
+    }
+    header {
+      background: #174c35;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+    main {
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0001;
+    }
+    input, textarea, select, button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border-radius: 7px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    textarea { min-height: 110px; }
+    button {
+      background: #174c35;
+      color: white;
+      border: none;
+      font-weight: bold;
+    }
+    h2 { color: #174c35; }
+    #status { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily Walk With God</h1>
+    <p>Admin Dashboard</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Publish New Content</h2>
+
+      <select id="contentType">
+        <option value="verse">Daily Bible Verse</option>
+        <option value="devotional">Daily Devotional</option>
+        <option value="prayer">Daily Prayer</option>
+      </select>
+
+      <input id="title" placeholder="Enter title">
+
+      <input id="reference" placeholder="Bible reference (optional)">
+
+      <textarea id="content" placeholder="Write your content here"></textarea>
+<label>Upload Picture</label>
+<input type="file" id="imageFile" accept="image/*">
+<label>Upload Video</label>
+<input
+  type="file"
+  id="videoFile"
+  accept="video/mp4,video/webm,video/quicktime"
+>
+      <button id="publishBtn">Publish Content</button>
+
+      <p id="status"></p>
+    </div>
+        <div class="card">
+      <h2>Manage Published Content</h2>
+      
+      <select id="manageType">
+        <option value="daily_verses">Daily Bible Verses</option>
+        <option value="devotionals">Devotionals</option>
+        <option value="prayers">Prayers</option>
+      </select>
+      
+      <button id="loadContentBtn">Load Published Content</button>
+      
+      <div id="contentList"></div>
+      
+      <p id="manageStatus"></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
