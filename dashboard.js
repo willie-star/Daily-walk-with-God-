@@ -357,3 +357,158 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+/* =========================================
+   14. ADMIN PRAYER REQUESTS
+========================================= */
+
+const loadPrayerRequestsBtn =
+    document.getElementById("loadPrayerRequestsBtn");
+
+if (loadPrayerRequestsBtn) {
+
+    loadPrayerRequestsBtn.addEventListener("click", async () => {
+
+        const list =
+            document.getElementById("prayerRequestsList");
+
+        const message =
+            document.getElementById("prayerRequestsStatus");
+
+        try {
+
+            loadPrayerRequestsBtn.disabled = true;
+            message.textContent = "Loading prayer requests...";
+            list.replaceChildren();
+
+            const { data: { user }, error: authError } =
+                await db.auth.getUser();
+
+            if (authError) throw authError;
+
+            if (!user) {
+                throw new Error("Please log in as admin.");
+            }
+
+            const { data, error } = await db
+                .from("prayer_requests")
+                .select("id, request_text, created_at")
+                .order("created_at", { ascending: false })
+                .limit(100);
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+                message.textContent = "No prayer requests yet.";
+                return;
+            }
+
+            data.forEach(request => {
+
+                const card = document.createElement("div");
+                card.className = "card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = "Prayer Request";
+
+                const text = document.createElement("p");
+                text.textContent = request.request_text;
+
+                const date = document.createElement("small");
+                date.textContent = new Date(
+                    request.created_at
+                ).toLocaleString();
+
+                card.append(heading, text, date);
+                list.appendChild(card);
+            });
+
+            message.textContent =
+                data.length + " prayer request(s) loaded.";
+
+        } catch (error) {
+
+            message.textContent =
+                "Error: " + error.message;
+
+        } finally {
+
+            loadPrayerRequestsBtn.disabled = false;
+        }
+    });
+}
+/* =========================================
+   VISITOR CONTACT MESSAGES
+========================================= */
+
+const loadContactMessagesBtn =
+  document.getElementById("loadContactMessagesBtn");
+
+if (loadContactMessagesBtn) {
+  
+  loadContactMessagesBtn.addEventListener("click", async () => {
+    
+    const list =
+      document.getElementById("contactMessagesList");
+    
+    const status =
+      document.getElementById("contactMessagesStatus");
+    
+    try {
+      loadContactMessagesBtn.disabled = true;
+      status.textContent = "Loading contact messages...";
+      list.replaceChildren();
+      
+      const { data: { user }, error: authError } =
+      await db.auth.getUser();
+      
+      if (authError) throw authError;
+      if (!user) throw new Error("Please log in as admin.");
+      
+      const { data, error } = await db
+        .from("contact_messages")
+        .select("id, sender_name, sender_email, message, created_at")
+        .order("created_at", { ascending: false })
+        .limit(100);
+      
+      if (error) throw error;
+      
+      if (!data || data.length === 0) {
+        status.textContent = "No contact messages yet.";
+        return;
+      }
+      
+      data.forEach(item => {
+        
+        const card = document.createElement("div");
+        card.className = "card";
+        
+        const heading = document.createElement("h3");
+        heading.textContent = item.sender_name || "Visitor";
+        
+        const email = document.createElement("p");
+        email.textContent =
+          "Email: " + (item.sender_email || "Not provided");
+        
+        const message = document.createElement("p");
+        message.textContent = item.message;
+        
+        const date = document.createElement("small");
+        date.textContent =
+          new Date(item.created_at).toLocaleString();
+        
+        card.append(heading, email, message, date);
+        list.appendChild(card);
+      });
+      
+      status.textContent =
+        data.length + " contact message(s) loaded.";
+      
+    } catch (error) {
+      status.textContent = "Error: " + error.message;
+      
+    } finally {
+      loadContactMessagesBtn.disabled = false;
+    }
+  });
+}

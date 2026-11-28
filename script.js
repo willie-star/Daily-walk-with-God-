@@ -136,7 +136,17 @@ async function loadWebsiteContent() {
                 text.textContent = verse.verse_text || "";
 
                 verseSection.append(reference, text);
+const shareVerseBtn = document.createElement("button");
+shareVerseBtn.textContent = "Share Bible Verse";
 
+shareVerseBtn.addEventListener("click", () => {
+    shareContent(
+        verse.reference || "Bible Verse",
+        verse.verse_text || ""
+    );
+});
+
+verseSection.appendChild(shareVerseBtn);
                 const image = displayImage(
                     verse.image_url,
                     "Daily Bible verse picture"
@@ -191,7 +201,17 @@ async function loadWebsiteContent() {
                     content.textContent = item.content || "";
 
                     card.append(title, scripture, content);
+const shareBtn = document.createElement("button");
+shareBtn.textContent = "Share on WhatsApp";
 
+shareBtn.addEventListener("click", () => {
+    shareContent(
+        item.title || "Bible Message",
+        (item.scripture || "") + "\n\n" + (item.content || "")
+    );
+});
+
+card.appendChild(shareBtn);
                     const image = displayImage(
                         item.image_url,
                         item.title || "Devotional picture"
@@ -246,7 +266,17 @@ async function loadWebsiteContent() {
                     content.textContent = item.prayer_text || "";
 
                     card.append(title, content);
+const sharePrayerBtn = document.createElement("button");
+sharePrayerBtn.textContent = "Share Prayer";
 
+sharePrayerBtn.addEventListener("click", () => {
+    shareContent(
+        item.title || "Daily Prayer",
+        item.prayer_text || ""
+    );
+});
+
+card.appendChild(sharePrayerBtn);
                     const image = displayImage(
                         item.image_url,
                         item.title || "Prayer picture"
@@ -436,3 +466,196 @@ if (searchInput && searchResults) {
 // 9. START WEBSITE
 
 loadWebsiteContent();
+
+/* =========================================
+   11. SHARE CONTENT
+========================================= */
+
+function shareContent(title, content) {
+
+    const message =
+        title + "\n\n" +
+        content + "\n\n" +
+        "Daily Walk With God – The Police Preacher";
+
+    const whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+/* =========================================
+   12. BIBLE READING PROGRESS
+========================================= */
+
+const readingChecks = document.querySelectorAll(".reading-check");
+const readingProgress = document.getElementById("reading-progress");
+
+function updateReadingProgress() {
+
+    const completed = document.querySelectorAll(
+        ".reading-check:checked"
+    ).length;
+
+    const total = readingChecks.length;
+
+    if (readingProgress) {
+        readingProgress.textContent =
+            completed + " of " + total +
+            " readings completed.";
+    }
+
+    readingChecks.forEach((checkbox, index) => {
+        localStorage.setItem(
+            "bible-reading-" + index,
+            checkbox.checked
+        );
+    });
+}
+
+readingChecks.forEach((checkbox, index) => {
+
+    checkbox.checked =
+        localStorage.getItem("bible-reading-" + index) === "true";
+
+    checkbox.addEventListener(
+        "change",
+        updateReadingProgress
+    );
+});
+
+updateReadingProgress();
+
+/* =========================================
+   13. PRAYER REQUEST SUBMISSION
+========================================= */
+
+const prayerForm = document.getElementById("prayerRequestForm");
+
+if (prayerForm) {
+
+    prayerForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const requestInput =
+            document.getElementById("prayerRequestText");
+
+        const submitBtn =
+            document.getElementById("prayerSubmitBtn");
+
+        const requestStatus =
+            document.getElementById("prayerRequestStatus");
+
+        const requestText = requestInput.value.trim();
+
+        if (requestText.length < 5) {
+            requestStatus.textContent =
+                "Please enter at least 5 characters.";
+            return;
+        }
+
+        try {
+
+            submitBtn.disabled = true;
+            requestStatus.textContent = "Submitting your request...";
+
+            const { error } = await db
+                .from("prayer_requests")
+                .insert([
+                    { request_text: requestText }
+                ]);
+
+            if (error) throw error;
+
+            requestStatus.textContent =
+                "Your prayer request has been submitted successfully. God bless you!";
+
+            prayerForm.reset();
+
+        } catch (error) {
+
+            console.error("Prayer request error:", error);
+
+            requestStatus.textContent =
+                "Unable to submit request: " + error.message;
+
+        } finally {
+
+            submitBtn.disabled = false;
+        }
+    });
+}
+
+/* =========================================
+   15. CONTACT FORM SUBMISSION
+========================================= */
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("contactName").value.trim();
+
+        const email =
+            document.getElementById("contactEmail").value.trim();
+
+        const message =
+            document.getElementById("contactMessage").value.trim();
+
+        const submitBtn =
+            document.getElementById("contactSubmitBtn");
+
+        const contactStatus =
+            document.getElementById("contactStatus");
+
+        if (message.length < 5) {
+            contactStatus.textContent =
+                "Please enter at least 5 characters.";
+            return;
+        }
+
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            contactStatus.textContent =
+                "Please enter a valid email address.";
+            return;
+        }
+
+        try {
+
+            submitBtn.disabled = true;
+            contactStatus.textContent = "Sending message...";
+
+            const { error } = await db
+                .from("contact_messages")
+                .insert([{
+                    sender_name: name || null,
+                    sender_email: email || null,
+                    message: message
+                }]);
+
+            if (error) throw error;
+
+            contactStatus.textContent =
+                "Your message has been sent successfully. Thank you!";
+
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error("Contact form error:", error);
+
+            contactStatus.textContent =
+                "Unable to send message: " + error.message;
+
+        } finally {
+
+            submitBtn.disabled = false;
+        }
+    });
+}

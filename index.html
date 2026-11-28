@@ -67,12 +67,107 @@ God's power Willie
         </div>
     </section>
 
+<section id="reading-plan">
+    <h2>Daily Bible Reading Plan</h2>
+
+    <p>Grow in God's Word one day at a time.</p>
+
+    <div class="message-card">
+        <h3>Day 1 – Creation</h3>
+        <p>Genesis 1–2</p>
+        <label>
+            <input type="checkbox" class="reading-check">
+            Mark as completed
+        </label>
+    </div>
+
+    <div class="message-card">
+        <h3>Day 2 – The Fall of Man</h3>
+        <p>Genesis 3–4</p>
+        <label>
+            <input type="checkbox" class="reading-check">
+            Mark as completed
+        </label>
+    </div>
+
+    <div class="message-card">
+        <h3>Day 3 – Noah and the Flood</h3>
+        <p>Genesis 6–9</p>
+        <label>
+            <input type="checkbox" class="reading-check">
+            Mark as completed
+        </label>
+    </div>
+
+    <p id="reading-progress">0 of 3 readings completed.</p>
+</section>
+
     <section id="prayers">
         <h2>Daily Prayer</h2>
         <p>Heavenly Father, guide our steps today.
         Help us to grow in faith, love and wisdom.
         In Jesus' name, Amen.</p>
     </section>
+
+<section id="prayer-request">
+    <h2>Send a Prayer Request</h2>
+
+    <p>How can we pray with you today?</p>
+
+    <form id="prayerRequestForm">
+        <textarea
+            id="prayerRequestText"
+            placeholder="Write your prayer request here..."
+            minlength="5"
+            maxlength="2000"
+            required
+        ></textarea>
+
+        <button type="submit" id="prayerSubmitBtn">
+            Submit Prayer Request
+        </button>
+    </form>
+
+    <p id="prayerRequestStatus"></p>
+</section>
+
+<section id="contact">
+    <h2>Contact Daily Walk With God</h2>
+
+    <p>Have a question or message for the ministry? Contact us.</p>
+
+    <form id="contactForm">
+
+        <input
+            type="text"
+            id="contactName"
+            placeholder="Your name (optional)"
+            maxlength="100"
+        >
+
+        <input
+            type="email"
+            id="contactEmail"
+            placeholder="Your email (optional)"
+            maxlength="254"
+        >
+
+        <textarea
+            id="contactMessage"
+            placeholder="Write your message here..."
+            minlength="5"
+            maxlength="2000"
+            required
+        ></textarea>
+
+        <button type="submit" id="contactSubmitBtn">
+            Send Message
+        </button>
+
+    </form>
+
+    <p id="contactStatus"></p>
+</section>
 
     <footer>
         <p>© 2026 Daily Walk With God</p>
